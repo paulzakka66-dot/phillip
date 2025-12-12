@@ -1,0 +1,698 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Postie AI - Advanced Data Access Assistant</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📮</text></svg>">
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-brand">
+                <div class="brand-icon">📮</div>
+                <div class="brand-text">
+                    <h1>Postie AI</h1>
+                    <p>Advanced Data Access Assistant</p>
+                </div>
+            </div>
+            
+            <div class="nav-links">
+                <a href="#" class="nav-link active" data-section="chat">
+                    <i class="fas fa-comment"></i> Chat
+                </a>
+                <a href="#" class="nav-link" data-section="orders">
+                    <i class="fas fa-shopping-cart"></i> Orders
+                </a>
+                <a href="#" class="nav-link" data-section="analytics">
+                    <i class="fas fa-chart-line"></i> Analytics
+                </a>
+                <a href="#" class="nav-link" data-section="settings">
+                    <i class="fas fa-cog"></i> Settings
+                </a>
+                <a href="#" class="nav-link" data-section="help">
+                    <i class="fas fa-question-circle"></i> Help
+                </a>
+            </div>
+            
+            <div class="nav-user">
+                <div class="user-info">
+                    <span>AI Status: <span class="status-indicator active"></span> Online</span>
+                </div>
+                <button class="btn btn-primary" id="startBtn">
+                    <i class="fas fa-play"></i> Start Postie
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-container">
+        <!-- Chat Section -->
+        <section id="chat" class="content-section active">
+            <div class="chat-container">
+                <div class="chat-header">
+                    <h2><i class="fas fa-robot"></i> Chat with Postie AI</h2>
+                    <p>Ask me anything - I access all available data to answer your questions</p>
+                    <div class="chat-stats">
+                        <span><i class="fas fa-database"></i> Data Sources: 12 Connected</span>
+                        <span><i class="fas fa-brain"></i> Processing: 99.8% Accuracy</span>
+                        <span><i class="fas fa-bolt"></i> Response Time: &lt;0.5s</span>
+                    </div>
+                </div>
+                
+                <div class="chat-messages" id="chatMessages">
+                    <!-- Messages will appear here -->
+                    <div class="message ai-message">
+                        <div class="message-avatar">
+                            <div class="avatar-icon">📮</div>
+                        </div>
+                        <div class="message-content">
+                            <div class="message-header">
+                                <span class="message-sender">Postie AI</span>
+                                <span class="message-time">Just now</span>
+                            </div>
+                            <div class="message-text">
+                                Hello! I'm <strong>Postie</strong>, your advanced AI assistant. I can access and process data from multiple sources to answer any question you might have. 
+                                <br><br>
+                                <span class="ai-feature"><i class="fas fa-check-circle"></i> Real-time data access</span>
+                                <span class="ai-feature"><i class="fas fa-check-circle"></i> Cross-source information synthesis</span>
+                                <span class="ai-feature"><i class="fas fa-check-circle"></i> Context-aware responses</span>
+                                <br><br>
+                                Click "Start Postie" to begin our conversation!
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="chat-input-container">
+                    <div class="input-actions">
+                        <button class="input-action-btn" title="Attach File">
+                            <i class="fas fa-paperclip"></i>
+                        </button>
+                        <button class="input-action-btn" title="Voice Input">
+                            <i class="fas fa-microphone"></i>
+                        </button>
+                        <button class="input-action-btn" title="Data Sources">
+                            <i class="fas fa-database"></i>
+                        </button>
+                    </div>
+                    <div class="chat-input-wrapper">
+                        <input type="text" 
+                               id="userInput" 
+                               placeholder="Ask Postie anything... (e.g., 'What's the weather like?', 'Explain quantum computing', 'Latest news updates')" 
+                               autocomplete="off">
+                        <button id="sendBtn" class="btn-send">
+                            <i class="fas fa-paper-plane"></i>
+                        </button>
+                    </div>
+                    <div class="input-suggestions">
+                        <span class="suggestion-tag">Try asking:</span>
+                        <button class="suggestion-btn" data-question="Summarize today's top news stories">Today's news</button>
+                        <button class="suggestion-btn" data-question="Explain artificial intelligence in simple terms">Explain AI</button>
+                        <button class="suggestion-btn" data-question="What's the weather forecast for tomorrow?">Weather forecast</button>
+                        <button class="suggestion-btn" data-question="Help me write an email to schedule a meeting">Write email</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Orders Section -->
+        <section id="orders" class="content-section">
+            <div class="section-header">
+                <h2><i class="fas fa-shopping-cart"></i> Orders & Transactions</h2>
+                <p>AI-powered order management and insights</p>
+            </div>
+            
+            <div class="orders-container">
+                <div class="orders-stats">
+                    <div class="stat-card">
+                        <div class="stat-icon" style="background: #e3f2fd;">
+                            <i class="fas fa-clock" style="color: #1976d2;"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3>24</h3>
+                            <p>Pending Orders</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon" style="background: #e8f5e9;">
+                            <i class="fas fa-check-circle" style="color: #388e3c;"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3>156</h3>
+                            <p>Completed Today</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon" style="background: #fff3e0;">
+                            <i class="fas fa-dollar-sign" style="color: #f57c00;"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3>$12,458</h3>
+                            <p>Revenue Today</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon" style="background: #fce4ec;">
+                            <i class="fas fa-chart-line" style="color: #c2185b;"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3>+18%</h3>
+                            <p>Growth Rate</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="orders-content">
+                    <div class="orders-table-container">
+                        <div class="table-header">
+                            <h3>Recent Orders</h3>
+                            <button class="btn btn-secondary">
+                                <i class="fas fa-download"></i> Export
+                            </button>
+                        </div>
+                        
+                        <div class="table-responsive">
+                            <table class="orders-table">
+                                <thead>
+                                    <tr>
+                                        <th>Order ID</th>
+                                        <th>Customer</th>
+                                        <th>Date</th>
+                                        <th>Amount</th>
+                                        <th>Status</th>
+                                        <th>Action</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>#ORD-7842</td>
+                                        <td>Alex Johnson</td>
+                                        <td>Today, 10:24 AM</td>
+                                        <td>$245.99</td>
+                                        <td><span class="status-badge processing">Processing</span></td>
+                                        <td><button class="btn-table"><i class="fas fa-eye"></i></button></td>
+                                    </tr>
+                                    <tr>
+                                        <td>#ORD-7841</td>
+                                        <td>Sarah Williams</td>
+                                        <td>Today, 9:45 AM</td>
+                                        <td>$89.50</td>
+                                        <td><span class="status-badge completed">Completed</span></td>
+                                        <td><button class="btn-table"><i class="fas fa-eye"></i></button></td>
+                                    </tr>
+                                    <tr>
+                                        <td>#ORD-7840</td>
+                                        <td>Michael Chen</td>
+                                        <td>Today, 8:12 AM</td>
+                                        <td>$1,245.00</td>
+                                        <td><span class="status-badge shipped">Shipped</span></td>
+                                        <td><button class="btn-table"><i class="fas fa-eye"></i></button></td>
+                                    </tr>
+                                    <tr>
+                                        <td>#ORD-7839</td>
+                                        <td>Emma Davis</td>
+                                        <td>Yesterday, 4:30 PM</td>
+                                        <td>$56.75</td>
+                                        <td><span class="status-badge pending">Pending</span></td>
+                                        <td><button class="btn-table"><i class="fas fa-eye"></i></button></td>
+                                    </tr>
+                                    <tr>
+                                        <td>#ORD-7838</td>
+                                        <td>Robert Brown</td>
+                                        <td>Yesterday, 2:15 PM</td>
+                                        <td>$320.00</td>
+                                        <td><span class="status-badge completed">Completed</span></td>
+                                        <td><button class="btn-table"><i class="fas fa-eye"></i></button></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                    
+                    <div class="orders-sidebar">
+                        <div class="sidebar-card">
+                            <h3><i class="fas fa-robot"></i> AI Order Insights</h3>
+                            <p>Postie AI analyzes your order data to provide insights:</p>
+                            <ul class="insights-list">
+                                <li><i class="fas fa-bolt"></i> <strong>Peak hours:</strong> 10 AM - 2 PM (38% of orders)</li>
+                                <li><i class="fas fa-user"></i> <strong>Top customer:</strong> Sarah M. (14 orders this month)</li>
+                                <li><i class="fas fa-box"></i> <strong>Popular product:</strong> Wireless Earbuds Pro</li>
+                                <li><i class="fas fa-chart-bar"></i> <strong>Trend:</strong> Mobile orders increased by 24%</li>
+                            </ul>
+                            <button class="btn btn-primary" style="width: 100%; margin-top: 15px;">
+                                <i class="fas fa-magic"></i> Generate Full Report
+                            </button>
+                        </div>
+                        
+                        <div class="sidebar-card">
+                            <h3><i class="fas fa-cogs"></i> Quick Actions</h3>
+                            <div class="quick-actions">
+                                <button class="quick-action-btn">
+                                    <i class="fas fa-plus"></i> New Order
+                                </button>
+                                <button class="quick-action-btn">
+                                    <i class="fas fa-filter"></i> Filter Orders
+                                </button>
+                                <button class="quick-action-btn">
+                                    <i class="fas fa-bell"></i> Set Alerts
+                                </button>
+                                <button class="quick-action-btn">
+                                    <i class="fas fa-chart-pie"></i> Analytics
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Analytics Section -->
+        <section id="analytics" class="content-section">
+            <div class="section-header">
+                <h2><i class="fas fa-chart-line"></i> Analytics Dashboard</h2>
+                <p>AI-powered insights and data visualization</p>
+                <button class="btn btn-primary" id="startAnalyticsBtn">
+                    <i class="fas fa-play"></i> Start Analytics
+                </button>
+            </div>
+            
+            <div class="analytics-container">
+                <div class="analytics-charts">
+                    <div class="chart-container">
+                        <div class="chart-header">
+                            <h3>Data Access Performance</h3>
+                            <div class="chart-legend">
+                                <span class="legend-item"><i class="fas fa-circle" style="color: #4dabf7;"></i> Successful</span>
+                                <span class="legend-item"><i class="fas fa-circle" style="color: #ff922b;"></i> Partial</span>
+                                <span class="legend-item"><i class="fas fa-circle" style="color: #ff6b6b;"></i> Failed</span>
+                            </div>
+                        </div>
+                        <div class="chart-placeholder" id="performanceChart">
+                            <!-- Chart will be drawn by JavaScript -->
+                            <div class="chart-bars">
+                                <div class="chart-bar" style="height: 85%; background: linear-gradient(to top, #4dabf7, #339af0);">
+                                    <span class="bar-label">85%</span>
+                                </div>
+                                <div class="chart-bar" style="height: 65%; background: linear-gradient(to top, #ff922b, #fd7e14);">
+                                    <span class="bar-label">65%</span>
+                                </div>
+                                <div class="chart-bar" style="height: 92%; background: linear-gradient(to top, #4dabf7, #339af0);">
+                                    <span class="bar-label">92%</span>
+                                </div>
+                                <div class="chart-bar" style="height: 45%; background: linear-gradient(to top, #ff6b6b, #fa5252);">
+                                    <span class="bar-label">45%</span>
+                                </div>
+                                <div class="chart-bar" style="height: 78%; background: linear-gradient(to top, #ff922b, #fd7e14);">
+                                    <span class="bar-label">78%</span>
+                                </div>
+                                <div class="chart-bar" style="height: 88%; background: linear-gradient(to top, #4dabf7, #339af0);">
+                                    <span class="bar-label">88%</span>
+                                </div>
+                                <div class="chart-bar" style="height: 95%; background: linear-gradient(to top, #4dabf7, #339af0);">
+                                    <span class="bar-label">95%</span>
+                                </div>
+                            </div>
+                            <div class="chart-labels">
+                                <span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="chart-container">
+                        <div class="chart-header">
+                            <h3>Data Sources Utilization</h3>
+                            <select class="chart-select">
+                                <option>Last 7 days</option>
+                                <option>Last 30 days</option>
+                                <option>Last quarter</option>
+                            </select>
+                        </div>
+                        <div class="chart-placeholder" id="sourcesChart">
+                            <!-- Pie chart simulation -->
+                            <div class="pie-chart">
+                                <div class="pie-segment" style="--percentage: 35; --color: #4dabf7;"></div>
+                                <div class="pie-segment" style="--percentage: 25; --color: #20c997;"></div>
+                                <div class="pie-segment" style="--percentage: 20; --color: #ff922b;"></div>
+                                <div class="pie-segment" style="--percentage: 15; --color: #be4bdb;"></div>
+                                <div class="pie-segment" style="--percentage: 5; --color: #ff6b6b;"></div>
+                                <div class="pie-center">
+                                    <span>12 Sources</span>
+                                </div>
+                            </div>
+                            <div class="pie-legend">
+                                <div class="legend-item"><span class="legend-color" style="background: #4dabf7;"></span> Databases</div>
+                                <div class="legend-item"><span class="legend-color" style="background: #20c997;"></span> APIs</div>
+                                <div class="legend-item"><span class="legend-color" style="background: #ff922b;"></span> Cloud Storage</div>
+                                <div class="legend-item"><span class="legend-color" style="background: #be4bdb;"></span> Real-time Feeds</div>
+                                <div class="legend-item"><span class="legend-color" style="background: #ff6b6b;"></span> External Services</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="analytics-metrics">
+                    <div class="metric-card">
+                        <div class="metric-header">
+                            <h3><i class="fas fa-database"></i> Data Processed</h3>
+                            <span class="metric-change positive">+12%</span>
+                        </div>
+                        <div class="metric-value">2.4 TB</div>
+                        <div class="metric-progress">
+                            <div class="progress-bar" style="width: 75%;"></div>
+                        </div>
+                        <p class="metric-desc">Across all connected sources</p>
+                    </div>
+                    
+                    <div class="metric-card">
+                        <div class="metric-header">
+                            <h3><i class="fas fa-bolt"></i> Response Time</h3>
+                            <span class="metric-change positive">-0.2s</span>
+                        </div>
+                        <div class="metric-value">0.4s</div>
+                        <div class="metric-progress">
+                            <div class="progress-bar" style="width: 90%; background: #20c997;"></div>
+                        </div>
+                        <p class="metric-desc">Average query response</p>
+                    </div>
+                    
+                    <div class="metric-card">
+                        <div class="metric-header">
+                            <h3><i class="fas fa-check-circle"></i> Accuracy Rate</h3>
+                            <span class="metric-change positive">+1.5%</span>
+                        </div>
+                        <div class="metric-value">99.2%</div>
+                        <div class="metric-progress">
+                            <div class="progress-bar" style="width: 99%; background: #ff922b;"></div>
+                        </div>
+                        <p class="metric-desc">Based on user feedback</p>
+                    </div>
+                    
+                    <div class="metric-card">
+                        <div class="metric-header">
+                            <h3><i class="fas fa-users"></i> Active Queries</h3>
+                            <span class="metric-change negative">-3%</span>
+                        </div>
+                        <div class="metric-value">1,248</div>
+                        <div class="metric-progress">
+                            <div class="progress-bar" style="width: 60%; background: #be4bdb;"></div>
+                        </div>
+                        <p class="metric-desc">Processing concurrently</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Settings Section -->
+        <section id="settings" class="content-section">
+            <div class="section-header">
+                <h2><i class="fas fa-cog"></i> Settings & Configuration</h2>
+                <p>Configure Postie AI behavior and data access</p>
+            </div>
+            
+            <div class="settings-container">
+                <div class="settings-sidebar">
+                    <div class="settings-menu">
+                        <a href="#" class="settings-menu-item active" data-setting="general">
+                            <i class="fas fa-sliders-h"></i> General Settings
+                        </a>
+                        <a href="#" class="settings-menu-item" data-setting="data">
+                            <i class="fas fa-database"></i> Data Access
+                        </a>
+                        <a href="#" class="settings-menu-item" data-setting="privacy">
+                            <i class="fas fa-shield-alt"></i> Privacy & Security
+                        </a>
+                        <a href="#" class="settings-menu-item" data-setting="api">
+                            <i class="fas fa-code"></i> API Configuration
+                        </a>
+                        <a href="#" class="settings-menu-item" data-setting="appearance">
+                            <i class="fas fa-palette"></i> Appearance
+                        </a>
+                        <a href="#" class="settings-menu-item" data-setting="notifications">
+                            <i class="fas fa-bell"></i> Notifications
+                        </a>
+                    </div>
+                    
+                    <div class="settings-info">
+                        <h4><i class="fas fa-info-circle"></i> About Postie AI</h4>
+                        <p>Version: 2.1.4</p>
+                        <p>Last Updated: 2024-03-15</p>
+                        <p>Data Sources: 12 connected</p>
+                        <p>Model: GPT-4 Enhanced</p>
+                        <button class="btn btn-secondary" style="width: 100%; margin-top: 15px;">
+                            <i class="fas fa-sync-alt"></i> Check for Updates
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="settings-content">
+                    <div id="general" class="settings-section active">
+                        <h3>General Settings</h3>
+                        <p>Configure Postie AI's basic behavior and interaction preferences.</p>
+                        
+                        <div class="settings-group">
+                            <div class="setting-item">
+                                <div class="setting-info">
+                                    <h4>AI Response Style</h4>
+                                    <p>Adjust how Postie formulates responses</p>
+                                </div>
+                                <select class="setting-control">
+                                    <option>Balanced (Recommended)</option>
+                                    <option>Concise</option>
+                                    <option>Detailed</option>
+                                    <option>Creative</option>
+                                </select>
+                            </div>
+                            
+                            <div class="setting-item">
+                                <div class="setting-info">
+                                    <h4>Data Processing Mode</h4>
+                                    <p>Control how aggressively Postie accesses data sources</p>
+                                </div>
+                                <div class="toggle-switch">
+                                    <input type="checkbox" id="aggressiveMode" checked>
+                                    <label for="aggressiveMode" class="toggle-label">
+                                        <span class="toggle-handle"></span>
+                                    </label>
+                                    <span class="toggle-text">Aggressive Data Fetching</span>
+                                </div>
+                            </div>
+                            
+                            <div class="setting-item">
+                                <div class="setting-info">
+                                    <h4>Learning Mode</h4>
+                                    <p>Allow Postie to learn from interactions</p>
+                                </div>
+                                <div class="toggle-switch">
+                                    <input type="checkbox" id="learningMode" checked>
+                                    <label for="learningMode" class="toggle-label">
+                                        <span class="toggle-handle"></span>
+                                    </label>
+                                    <span class="toggle-text">Enable Continuous Learning</span>
+                                </div>
+                            </div>
+                            
+                            <div class="setting-item">
+                                <div class="setting-info">
+                                    <h4>Default Language</h4>
+                                    <p>Primary language for responses</p>
+                                </div>
+                                <select class="setting-control">
+                                    <option>English</option>
+                                    <option>Spanish</option>
+                                    <option>French</option>
+                                    <option>German</option>
+                                    <option>Chinese</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div id="data" class="settings-section">
+                        <h3>Data Access Configuration</h3>
+                        <p>Manage which data sources Postie AI can access.</p>
+                        
+                        <div class="data-sources-list">
+                            <div class="data-source-item active">
+                                <div class="source-info">
+                                    <h4><i class="fas fa-cloud"></i> Cloud Databases</h4>
+                                    <p>Primary storage and historical data</p>
+                                </div>
+                                <div class="toggle-switch">
+                                    <input type="checkbox" id="source1" checked>
+                                    <label for="source1" class="toggle-label">
+                                        <span class="toggle-handle"></span>
+                                    </label>
+                                </div>
+                            </div>
+                            
+                            <div class="data-source-item active">
+                                <div class="source-info">
+                                    <h4><i class="fas fa-broadcast-tower"></i> Real-time APIs</h4>
+                                    <p>Weather, news, stock market data</p>
+                                </div>
+                                <div class="toggle-switch">
+                                    <input type="checkbox" id="source2" checked>
+                                    <label for="source2" class="toggle-label">
+                                        <span class="toggle-handle"></span>
+                                    </label>
+                                </div>
+                            </div>
+                            
+                            <div class="data-source-item">
+                                <div class="source-info">
+                                    <h4><i class="fas fa-user-circle"></i> Personal Data</h4>
+                                    <p>Your preferences and interaction history</p>
+                                </div>
+                                <div class="toggle-switch">
+                                    <input type="checkbox" id="source3">
+                                    <label for="source3" class="toggle-label">
+                                        <span class="toggle-handle"></span>
+                                    </label>
+                                </div>
+                            </div>
+                            
+                            <div class="data-source-item active">
+                                <div class="source-info">
+                                    <h4><i class="fas fa-globe"></i> Web Search</h4>
+                                    <p>Access to current web information</p>
+                                </div>
+                                <div class="toggle-switch">
+                                    <input type="checkbox" id="source4" checked>
+                                    <label for="source4" class="toggle-label">
+                                        <span class="toggle-handle"></span>
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="settings-actions">
+                        <button class="btn btn-secondary">
+                            <i class="fas fa-times"></i> Cancel
+                        </button>
+                        <button class="btn btn-primary">
+                            <i class="fas fa-save"></i> Save Changes
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Help Section -->
+        <section id="help" class="content-section">
+            <div class="section-header">
+                <h2><i class="fas fa-question-circle"></i> Help & Documentation</h2>
+                <p>Learn how to use Postie AI effectively</p>
+            </div>
+            
+            <div class="help-container">
+                <div class="help-sidebar">
+                    <div class="help-categories">
+                        <h3>Categories</h3>
+                        <a href="#" class="help-category active" data-help="getting-started">Getting Started</a>
+                        <a href="#" class="help-category" data-help="data-access">Data Access</a>
+                        <a href="#" class="help-category" data-help="troubleshooting">Troubleshooting</a>
+                        <a href="#" class="help-category" data-help="privacy">Privacy & Security</a>
+                        <a href="#" class="help-category" data-help="advanced">Advanced Features</a>
+                    </div>
+                    
+                    <div class="help-contact">
+                        <h3>Need More Help?</h3>
+                        <button class="btn btn-primary">
+                            <i class="fas fa-comment"></i> Contact Support
+                        </button>
+                        <button class="btn btn-secondary">
+                            <i class="fas fa-book"></i> View Documentation
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="help-content">
+                    <div id="getting-started" class="help-section active">
+                        <h3>Getting Started with Postie AI</h3>
+                        <p>Postie AI is an advanced artificial intelligence assistant designed to access and process data from multiple sources to answer your questions comprehensively.</p>
+                        
+                        <div class="help-step">
+                            <div class="step-number">1</div>
+                            <div class="step-content">
+                                <h4>Starting Postie</h4>
+                                <p>Click the "Start Postie" button in the navigation bar to activate the AI. Once started, Postie will initialize all connected data sources and be ready to answer your questions.</p>
+                            </div>
+                        </div>
+                        
+                        <div class="help-step">
+                            <div class="step-number">2</div>
+                            <div class="step-content">
+                                <h4>Asking Questions</h4>
+                                <p>Type your question in the chat input field and press Enter or click the send button. Postie will access relevant data sources, process the information, and provide a comprehensive answer.</p>
+                                <div class="example-box">
+                                    <strong>Example questions:</strong>
+                                    <ul>
+                                        <li>"What's the weather forecast for tomorrow?"</li>
+                                        <li>"Summarize the latest technology news"</li>
+                                        <li>"Explain quantum computing in simple terms"</li>
+                                        <li>"Help me plan a week-long trip to Japan"</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="help-step">
+                            <div class="step-number">3</div>
+                            <div class="step-content">
+                                <h4>Using Different Sections</h4>
+                                <p>Navigate between different sections using the navigation bar:</p>
+                                <ul>
+                                    <li><strong>Chat:</strong> Primary interface for asking questions</li>
+                                    <li><strong>Orders:</strong> View and manage transactions with AI insights</li>
+                                    <li><strong>Analytics:</strong> Visualize data access and performance metrics</li>
+                                    <li><strong>Settings:</strong> Configure Postie's behavior and data access</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-brand">
+                <div class="brand-icon">📮</div>
+                <div>
+                    <h3>Postie AI</h3>
+                    <p>Advanced Data Access Assistant</p>
+                </div>
+            </div>
+            
+            <div class="footer-links">
+                <a href="#">Privacy Policy</a>
+                <a href="#">Terms of Service</a>
+                <a href="#">Cookie Policy</a>
+                <a href="#">Data Usage</a>
+            </div>
+            
+            <div class="footer-status">
+                <span class="status-indicator active"></span>
+                <span>System Status: Operational</span>
+                <span class="version">v2.1.4</span>
+            </div>
+        </div>
+        
+        <div class="footer-copyright">
+            <p>© 2024 Postie AI. All rights reserved. Simulated AI interface for demonstration purposes.</p>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script src="script.js"></script>
+</body>
+</html>
